@@ -1,0 +1,63 @@
+{
+  "scope": "Fresh retraining checkpoint; first four of 24 locked synthetic test pages, one per template; not a full test or real benchmark.",
+  "checkpoint_sha256": "2a37ea9ddc5898398434ae1818f2c08c6d6f2b481c974069d784a64c76e89d39",
+  "uploaded_revision": "bde0e1576b4a8a478cb2b22c7f0918f90ed4e5bb",
+  "download_checksum_verified": true,
+  "fresh_adapter_reload_verified": true,
+  "baseline": {
+    "samples": 4,
+    "micro_CER": 0.7715430861723447,
+    "micro_WER": 0.9745762711864406,
+    "macro_CER": 0.8830171990936566,
+    "reading_order_exact": 0,
+    "order_pages": 1
+  },
+  "adapted": {
+    "samples": 4,
+    "micro_CER": 0.03406813627254509,
+    "micro_WER": 0.046610169491525424,
+    "macro_CER": 0.030615039550014447,
+    "reading_order_exact": 1,
+    "order_pages": 1
+  },
+  "paired": [
+    {
+      "id": "TEST-0001",
+      "layout": "paragraph",
+      "condition": "clean",
+      "base_CER": 0.21548821548821548,
+      "base_WER": 0.2647058823529412,
+      "adapter_CER": 0.003367003367003367,
+      "adapter_WER": 0.014705882352941176
+    },
+    {
+      "id": "TEST-0002",
+      "layout": "two_columns",
+      "condition": "clean",
+      "base_CER": 0.46099290780141844,
+      "base_WER": 0.5,
+      "adapter_CER": 0.11347517730496454,
+      "adapter_WER": 0.13636363636363635
+    },
+    {
+      "id": "TEST-0003",
+      "layout": "exam",
+      "condition": "clean",
+      "base_CER": 1.0746887966804979,
+      "base_WER": 1.2,
+      "adapter_CER": 0,
+      "adapter_WER": 0
+    },
+    {
+      "id": "TEST-0004",
+      "layout": "table",
+      "condition": "clean",
+      "base_CER": 1.7808988764044944,
+      "base_WER": 2.5476190476190474,
+      "adapter_CER": 0.0056179775280898875,
+      "adapter_WER": 0.023809523809523808
+    }
+  ],
+  "model_public_revision": "1bc9dbaac360de437253d23c5e822cf0da2bfc86",
+  "smoke_commit": "beb2119c41c6a9b6a6cd315e7c1178581d766e6e"
+}
