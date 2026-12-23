@@ -1,0 +1,23 @@
+{
+  "base_control_cer": 0.11246200607902736,
+  "original_dev0_cer": 0.11246200607902736,
+  "control_exact_text": true,
+  "baseline": {
+    "samples": 24,
+    "micro_CER": 1.6035140062986906,
+    "micro_WER": 2.040225829216655,
+    "macro_CER": 2.122501922787516,
+    "reading_order_exact": 0,
+    "order_pages": 6
+  },
+  "adapted": {
+    "samples": 24,
+    "micro_CER": 0.007458975634012929,
+    "micro_WER": 0.015525758645024701,
+    "macro_CER": 0.006712177137198012,
+    "reading_order_exact": 1,
+    "order_pages": 6
+  },
+  "scope": "All 24 original synthetic test pages; source text and font differ from training, layout families shared. No test-driven tuning.",
+  "anomaly_note": "Base model repeated output on TEST-0008, causing a per-page CER above 100% and inflating the aggregate. Errors above 100% are valid when insertions outnumber reference characters. Adapter-disabled control matched original development output exactly."
+}
