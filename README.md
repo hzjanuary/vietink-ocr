@@ -6,7 +6,7 @@ An experimental Vietnamese document OCR adaptation of DeepSeek-OCR 2. This proje
 
 ## Research status
 
-**Pilot in evaluation.** A real LoRA adapter was trained on a single NVIDIA Tesla T4 (15 GiB). These are paired measurements on **16 synthetic development pages**, not real-world benchmark scores.
+**Experimental research pilot.** The initial run trained a LoRA adapter on a single NVIDIA Tesla T4 (15 GiB). Its temporary runtime failed before the original checkpoint was transferred. A second run using the same pinned source and configuration successfully uploaded its actual adapter to private Hugging Face staging. The current repository preserves both runs separately; the measurements below are from the **initial run**, and are not real-world benchmark scores.
 
 | Metric | Base | LoRA |
 |---|---:|---:|
@@ -26,7 +26,7 @@ One base-model output repeated text excessively, heavily inflating aggregate err
 
 ### Partial real-scan diagnostic
 
-Two of three preselected public real scans finished paired evaluation; the third adapter inference was interrupted within the pilot budget. No aggregate real-world benchmark is claimed. Per-page CER (base → adapter): **265.25% → 65.93%**, **66.98% → 42.29%**. Both remain far too high for dependable document extraction, despite improvement. See [partial results](results/real_scan_partial.json). The adapter checkpoint is not public yet; deployment to an exam-grading application is not recommended on this evidence.
+Two of three preselected public real scans finished paired evaluation; the third adapter inference was interrupted within the pilot budget. No aggregate real-world benchmark is claimed. Per-page CER (base → adapter): **265.25% → 65.93%**, **66.98% → 42.29%**. Both remain far too high for dependable document extraction, despite improvement. See [partial results](results/real_scan_partial.json). The retraining checkpoint is staged and under validation; deployment to an exam-grading application is not recommended on this evidence.
 
 ## Reproduce
 
@@ -48,3 +48,7 @@ The training data is synthetic and small, layout families are shared across spli
 - Training recipe and the reproduced vision collator: [Unsloth notebooks](https://github.com/unslothai/notebooks/blob/721738b629b5d21611784e593df3d7350a33a536/nb/Deepseek_OCR_2_(3B).ipynb) (LGPL-3.0).
 - Source notebook: LGPL-3.0; see [LICENSE](LICENSE) and [COPYING](COPYING). The original generated synthetic corpus and its manifests, when distributed, are released under CC0-1.0.
 - Real-scan diagnostic: [nrl-ai/vn-ocr-documents-eval](https://huggingface.co/datasets/nrl-ai/vn-ocr-documents-eval), pinned revision `36f3060fd7628937c77c1b1e2a95892f24f562e0`. Not used for training.
+
+## Retraining checkpoint
+
+A second 48-step run on a T4 finished with training loss 0.075809 in 521.24 seconds. The 345,908,528-byte adapter was uploaded and verified by size, then downloaded and SHA-256 verified; PEFT reload succeeded. See [retraining provenance](results/retraining_summary.json). Fresh paired inference results will be documented separately. The first run's numbers must not be attributed to the new checkpoint without measuring it.
