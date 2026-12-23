@@ -14,7 +14,17 @@ An experimental Vietnamese document OCR adaptation of DeepSeek-OCR 2. This proje
 | Word error rate (micro) | 83.04% | 2.07% |
 | Exact marker reading order (4 two-column pages) | 2/4 | 4/4 |
 
-The held-out synthetic test and separate real-scan diagnostic are being evaluated. Model weights are not public yet; results will be documented separately.
+### Held-out synthetic test (24 pages)
+
+| Metric | Base | LoRA |
+|---|---:|---:|
+| Character error rate (micro) | 160.35% | 0.75% |
+| Word error rate (micro) | 204.02% | 1.55% |
+| Exact marker reading order (6 two-column pages) | 0/6 | 6/6 |
+
+One base-model output repeated text excessively, heavily inflating aggregate errors. CER/WER may exceed 100% because insertions are counted. The adapter-disabled development control matched the original base prediction exactly. This is a synthetic test with new text and a held-out font, not a test of unseen layout families. See [measured results](results/synthetic_test_summary.json).
+
+The real-scan diagnostic is running; model weights are not public yet.
 
 ## Reproduce
 
