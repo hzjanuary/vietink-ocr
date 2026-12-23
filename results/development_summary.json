@@ -1,0 +1,50 @@
+{
+  "scope": "Measured pilot on 16 held-out synthetic development pages. Not a real-world benchmark.",
+  "base_model": "unsloth/DeepSeek-OCR-2",
+  "base_revision": "5a79b7d84e82a025160ee8d4ebf200c251fcd85c",
+  "dataset": {
+    "train": 192,
+    "development": 24,
+    "test": 24,
+    "dev_evaluated": 16,
+    "training_font": "DejaVuSans.ttf",
+    "heldout_font": "DejaVuSerif.ttf"
+  },
+  "baseline": {
+    "samples": 16,
+    "micro_CER": 0.6509230400383601,
+    "micro_WER": 0.8304033092037229,
+    "macro_CER": 0.7143875260747619,
+    "reading_order_exact": 0.5,
+    "order_pages": 4
+  },
+  "adapted": {
+    "samples": 16,
+    "micro_CER": 0.004795013186286262,
+    "micro_WER": 0.020682523267838676,
+    "macro_CER": 0.004414045437067229,
+    "reading_order_exact": 1,
+    "order_pages": 4
+  },
+  "training": {
+    "gpu": "Tesla T4",
+    "completed_steps": 48,
+    "train_runtime": 514.2963,
+    "train_loss": 0.07547796244277076,
+    "epoch": 1,
+    "peak_cuda_reserved_bytes": 9403629568,
+    "trainable_parameters": 86307840,
+    "total_parameters": 3475427200,
+    "rank": 16,
+    "alpha": 16,
+    "adapter_bytes": 345908528
+  },
+  "inference": {
+    "prompt": "Free OCR.",
+    "base_size": 1024,
+    "image_size": 768,
+    "crop_mode": true,
+    "max_new_tokens": 400,
+    "normalization": "NFC and whitespace collapse"
+  }
+}
