@@ -1,0 +1,24 @@
+{
+  "scope": "Second training run after unrecoverable first runtime. Trained checkpoint uploaded and size verified in private staging; fresh diagnostics pending.",
+  "base_model": "unsloth/DeepSeek-OCR-2",
+  "base_revision": "5a79b7d84e82a025160ee8d4ebf200c251fcd85c",
+  "source_notebook_blob": "d88374334095ac534d544af81e1e9da288e9aa63",
+  "checkpoint": {
+    "repo": "hzjanuary/VietInk-OCR-3B",
+    "revision": "bde0e1576b4a8a478cb2b22c7f0918f90ed4e5bb",
+    "sha256": "2a37ea9ddc5898398434ae1818f2c08c6d6f2b481c974069d784a64c76e89d39",
+    "bytes": 345908528
+  },
+  "gpu": "Tesla T4",
+  "trainable_parameters": 86307840,
+  "training": {
+    "train_runtime": 521.2399,
+    "train_samples_per_second": 0.368,
+    "train_steps_per_second": 0.092,
+    "total_flos": 1523033786995200,
+    "train_loss": 0.07580869491236324,
+    "epoch": 1,
+    "completed_steps": 48,
+    "peak_cuda_reserved_bytes": 9399435264
+  }
+}
