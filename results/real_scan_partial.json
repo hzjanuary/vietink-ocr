@@ -1,0 +1,30 @@
+{
+  "dataset": "nrl-ai/vn-ocr-documents-eval",
+  "revision": "36f3060fd7628937c77c1b1e2a95892f24f562e0",
+  "scope": "Two completed paired pages out of three preselected public real scans, third adapter inference interrupted within pilot runtime budget. These are rounded observed per-page values, not an aggregate benchmark; no external source text or images redistributed.",
+  "paired": [
+    {
+      "id": "real_cv_3722_metro",
+      "base_CER": 2.6525,
+      "base_WER": 3.4985,
+      "adapted_CER": 0.6593,
+      "adapted_WER": 0.8389
+    },
+    {
+      "id": "real_hanoi_kh_173_festival",
+      "base_CER": 0.6698,
+      "base_WER": 0.8374,
+      "adapted_CER": 0.4229,
+      "adapted_WER": 0.5869
+    }
+  ],
+  "unpaired": [
+    {
+      "id": "real_hanoi_qd_2280_water",
+      "base_CER": 0.6718,
+      "base_WER": 0.7995,
+      "adapted_CER": null,
+      "adapted_WER": null
+    }
+  ]
+}
