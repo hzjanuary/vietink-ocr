@@ -24,7 +24,9 @@ An experimental Vietnamese document OCR adaptation of DeepSeek-OCR 2. This proje
 
 One base-model output repeated text excessively, heavily inflating aggregate errors. CER/WER may exceed 100% because insertions are counted. The adapter-disabled development control matched the original base prediction exactly. This is a synthetic test with new text and a held-out font, not a test of unseen layout families. See [measured results](results/synthetic_test_summary.json).
 
-The real-scan diagnostic is running; model weights are not public yet.
+### Partial real-scan diagnostic
+
+Two of three preselected public real scans finished paired evaluation; the third adapter inference was interrupted within the pilot budget. No aggregate real-world benchmark is claimed. Per-page CER (base → adapter): **265.25% → 65.93%**, **66.98% → 42.29%**. Both remain far too high for dependable document extraction, despite improvement. See [partial results](results/real_scan_partial.json). The adapter checkpoint is not public yet; deployment to an exam-grading application is not recommended on this evidence.
 
 ## Reproduce
 
