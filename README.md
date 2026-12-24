@@ -24,9 +24,9 @@ An experimental Vietnamese document OCR adaptation of DeepSeek-OCR 2. This proje
 
 One base-model output repeated text excessively, heavily inflating aggregate errors. CER/WER may exceed 100% because insertions are counted. The adapter-disabled development control matched the original base prediction exactly. This is a synthetic test with new text and a held-out font, not a test of unseen layout families. See [measured results](results/synthetic_test_summary.json).
 
-### Partial real-scan diagnostic
+### Partial real-document diagnostic (initial checkpoint)
 
-Two of three preselected public real scans finished paired evaluation; the third adapter inference was interrupted within the pilot budget. No aggregate real-world benchmark is claimed. Per-page CER (base → adapter): **265.25% → 65.93%**, **66.98% → 42.29%**. Both remain far too high for dependable document extraction, despite improvement. See [partial results](results/real_scan_partial.json). The retraining checkpoint is public as an experimental adapter, not a validated exam-grade model. Deployment to an exam-grading application is not recommended on this evidence.
+Two of three preselected public government-document pages finished paired evaluation; the third adapter inference was interrupted within the pilot budget. One completed page is a native signed scan from chinhphu.vn; the other is a born-digital Hanoi PDF rasterized at 200 dpi by the dataset creator. The incomplete page is also a Hanoi rasterized PDF. The upstream generator uses the same scan-method label for both groups, so classification is based on the documented original source domain ([upstream provenance](https://github.com/nrl-ai/nom-vn/blob/2c99458ff55d7aa6b8c97398e2f0b1282efbcb73/benchmarks/data/vn_documents_ocr_v2/README.md#why-image-only-pdfs)). No aggregate real-world benchmark is claimed. Per-page CER (base → adapter): **265.25% → 65.93%**, **66.98% → 42.29%**. Both remain far too high for dependable document extraction, despite improvement. See [partial results](results/real_scan_partial.json). The retraining checkpoint is public as an experimental adapter, not a validated exam-grade model. Deployment to an exam-grading application is not recommended on this evidence.
 
 ## Reproduce
 
@@ -47,7 +47,7 @@ The training data is synthetic and small, layout families are shared across spli
 - Base model: [unsloth/DeepSeek-OCR-2](https://huggingface.co/unsloth/DeepSeek-OCR-2), pinned revision `5a79b7d84e82a025160ee8d4ebf200c251fcd85c` (Apache-2.0; originally DeepSeek).
 - Training recipe and the reproduced vision collator: [Unsloth notebooks](https://github.com/unslothai/notebooks/blob/721738b629b5d21611784e593df3d7350a33a536/nb/Deepseek_OCR_2_(3B).ipynb) (LGPL-3.0).
 - Source notebook: LGPL-3.0; see [LICENSE](LICENSE) and [COPYING](COPYING). The original generated synthetic corpus and its manifests, when distributed, are released under CC0-1.0.
-- Real-scan diagnostic: [nrl-ai/vn-ocr-documents-eval](https://huggingface.co/datasets/nrl-ai/vn-ocr-documents-eval), pinned revision `36f3060fd7628937c77c1b1e2a95892f24f562e0`. Not used for training.
+- Real-document diagnostic: [nrl-ai/vn-ocr-documents-eval](https://huggingface.co/datasets/nrl-ai/vn-ocr-documents-eval), pinned revision `36f3060fd7628937c77c1b1e2a95892f24f562e0`. Not used for training.
 
 ## Retraining checkpoint
 
@@ -64,3 +64,38 @@ A second 48-step run on a T4 finished with training loss 0.075809 in 521.24 seco
 The same uploaded file was downloaded, SHA-256 verified, and loaded as a separate PEFT adapter. This fixed first-four-page smoke test covers one page per template, all clean images. It is not a full 24-page test or an external benchmark. See [fresh checkpoint results](results/fresh_checkpoint_smoke.json). Public model revision: `1bc9dbaac360de437253d23c5e822cf0da2bfc86`.
 
 **Download:** [hzjanuary/VietInk-OCR-3B](https://huggingface.co/hzjanuary/VietInk-OCR-3B). This is a 346 MB LoRA adapter, not a standalone 3B model. Load the pinned base as described in the notebook.
+
+## External government-document holdout
+
+The six previously unevaluated pages in the pinned **same** external corpus are now frozen by ID and image SHA-256 in [the manifest](research/holdout_manifest.json). The three earlier diagnostic IDs remain excluded even though the third adapter prediction never finished. This is document-held-out evaluation, **not** a new corpus or source-domain-disjoint test. Five pages are native scans and one is a born-digital rasterized page. Do not adjust the model or prompt after looking at these labels.
+
+- [Colab evaluation notebook](https://colab.research.google.com/github/hzjanuary/vietink-ocr/blob/main/notebooks/vietink_external_holdout.ipynb): compares the pinned base and SHA-verified public retraining adapter without any further training. This recipe has not yet produced new model measurements.
+- [Evaluation CLI](research/external_eval.py): downloads only the six pinned checksummed pages to an external work directory, scores text with NFC/whitespace-normalized CER and WER, reports strata separately, and suppresses aggregate metrics for incomplete strata. Source text and predictions are never included in its report. The optional Tesseract CPU comparator is a separate engine, not a VietInk model upgrade.
+
+### Measured CPU comparator (2026-12-25)
+
+Tesseract 5.5.0 with pinned `tessdata_fast` Vietnamese and English files, OEM 1, PSM 3 and the same 1600px longest-side cap completed all six frozen holdout documents on a shared cloud CPU. No predictions were used for fitting or choosing this setting.
+
+| Provenance | Completed | Micro CER | Micro WER |
+|---|---:|---:|---:|
+| Native signed scans | 5/5 | 10.87% | 20.31% |
+| Born-digital PDF rasterized at 200 dpi | 1/1 | 10.97% | 16.94% |
+
+This is a useful independent-engine reference on previously unmeasured documents in the same corpus, not a directly paired comparison against VietInk's earlier two-page diagnostic, a new model checkpoint, or evidence of a universal accuracy level. The single born-digital observation is especially limited. See [redacted measured report](results/external_holdout_tesseract_cpu.json).
+
+To reproduce the comparator (Python with Pillow and Tesseract 5.5.0 installed):
+
+```bash
+python research/external_eval.py prepare --out /tmp/vietink-external
+mkdir -p /tmp/vietink-tessdata
+for lang in vie eng osd; do
+  curl --fail --location --output "/tmp/vietink-tessdata/${lang}.traineddata" \
+    "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/87416418657359cb625c412a48b6e1d6d41c29bd/${lang}.traineddata"
+done
+python research/external_eval.py tesseract --references /tmp/vietink-external/references.json \
+  --tessdata /tmp/vietink-tessdata --out /tmp/vietink-tesseract.json
+```
+
+Compare the recorded language-file checksums before interpreting differences. The raw downloads and references stay outside the repository.
+
+An independent cross-corpus follow-up should use a licensed non-government document benchmark with group-by-source/document holdout and human-verified transcription. One candidate is the [public MDPBench evaluation split](https://huggingface.co/datasets/MDPBench/MDPBench), including Vietnamese digital and photographed pages; verify per-document permissions, source overlap, ground-truth format and official scoring before choosing a fixed subset. Do not use its private evaluation split or train on its benchmark. The gated VieDocOCR-Benchmark and research-only handwriting sets are not downloaded or used here.

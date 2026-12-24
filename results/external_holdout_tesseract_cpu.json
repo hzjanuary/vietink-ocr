@@ -1,0 +1,118 @@
+{
+  "dataset": "nrl-ai/vn-ocr-documents-eval",
+  "revision": "36f3060fd7628937c77c1b1e2a95892f24f562e0",
+  "scope": "Six documents not evaluated in the initial pilot; distinct document IDs, not a new independent corpus or source-domain-disjoint split. Three prior diagnostic IDs excluded from holdout. No external data used in adapter training.",
+  "expected": 6,
+  "completed": 6,
+  "groups": {
+    "born_digital_rasterized_200dpi": {
+      "expected": 1,
+      "completed": 1,
+      "micro_CER": 0.10971223021582734,
+      "micro_WER": 0.1693548387096774,
+      "macro_CER": 0.10971223021582734
+    },
+    "native_signed_scan": {
+      "expected": 5,
+      "completed": 5,
+      "micro_CER": 0.10868005738880918,
+      "micro_WER": 0.20309050772626933,
+      "macro_CER": 0.1059391588471891
+    }
+  },
+  "pages": [
+    {
+      "id": "real_hanoi_tb_453_flag",
+      "source_kind": "born_digital_rasterized_200dpi",
+      "status": "ok",
+      "char_errors": 122,
+      "char_reference": 1112,
+      "word_errors": 42,
+      "word_reference": 248,
+      "CER": 0.10971223021582734,
+      "WER": 0.1693548387096774,
+      "seconds": 0.7895307090000188
+    },
+    {
+      "id": "real_nq_115_ba_vi",
+      "source_kind": "native_signed_scan",
+      "status": "ok",
+      "char_errors": 204,
+      "char_reference": 1861,
+      "word_errors": 66,
+      "word_reference": 402,
+      "CER": 0.10961848468565287,
+      "WER": 0.16417910447761194,
+      "seconds": 1.029859052999882
+    },
+    {
+      "id": "real_qd_707_ttg",
+      "source_kind": "native_signed_scan",
+      "status": "ok",
+      "char_errors": 64,
+      "char_reference": 1285,
+      "word_errors": 33,
+      "word_reference": 284,
+      "CER": 0.049805447470817124,
+      "WER": 0.11619718309859155,
+      "seconds": 0.7512552300001971
+    },
+    {
+      "id": "real_qd_729_ttg",
+      "source_kind": "native_signed_scan",
+      "status": "ok",
+      "char_errors": 234,
+      "char_reference": 1608,
+      "word_errors": 81,
+      "word_reference": 356,
+      "CER": 0.1455223880597015,
+      "WER": 0.22752808988764045,
+      "seconds": 1.1220576659998187
+    },
+    {
+      "id": "real_tt_21_bct_fuel",
+      "source_kind": "native_signed_scan",
+      "status": "ok",
+      "char_errors": 179,
+      "char_reference": 1661,
+      "word_errors": 76,
+      "word_reference": 354,
+      "CER": 0.10776640577965081,
+      "WER": 0.21468926553672316,
+      "seconds": 1.1301709309998387
+    },
+    {
+      "id": "real_tt_37_bca_vehicle",
+      "source_kind": "native_signed_scan",
+      "status": "ok",
+      "char_errors": 228,
+      "char_reference": 1949,
+      "word_errors": 112,
+      "word_reference": 416,
+      "CER": 0.11698306824012314,
+      "WER": 0.2692307692307692,
+      "seconds": 1.2487081900001158
+    }
+  ],
+  "engine": "tesseract 5.5.0",
+  "settings": {
+    "languages": "vie+eng",
+    "oem": 1,
+    "psm": 3,
+    "timeout_seconds": 60,
+    "longest_side_cap": 1600,
+    "traineddata_sha256": {
+      "vie": "79df64caf7bcfb2a27df5042ecb6121e196eada34da774956995747636d5bfa1",
+      "eng": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+      "osd": "9cf5d576fcc47564f11265841e5ca839001e7e6f38ff7f7aacf46d15a96b00ff"
+    }
+  },
+  "run_date": "2026-12-25",
+  "engine_scope": "Separate CPU comparator; one invocation per page; not a new VietInk checkpoint or paired comparison with its initial pilot.",
+  "traineddata_source": "https://github.com/tesseract-ocr/tessdata_fast/tree/87416418657359cb625c412a48b6e1d6d41c29bd",
+  "timing_scope": "Elapsed subprocess wall clock per page on shared cloud CPU; includes process startup, not download or scoring; not a controlled throughput comparison.",
+  "environment": {
+    "platform": "Linux shared cloud CPU",
+    "Pillow": "13.0.0"
+  }
+}

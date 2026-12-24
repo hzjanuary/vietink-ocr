@@ -13,18 +13,19 @@ def load(relative):
 
 class ResearchArtifactTests(unittest.TestCase):
     def test_notebook_is_valid_python_and_has_no_saved_outputs(self):
-        book = load("notebooks/vietink_ocr_3b_pilot.ipynb")
-        self.assertEqual(book["nbformat"], 4)
-        code = [c for c in book["cells"] if c["cell_type"] == "code"]
-        self.assertGreater(len(code), 0)
-        for i, cell in enumerate(code):
-            source = cell["source"]
-            if isinstance(source, list):
-                source = "".join(source)
-            ast.parse(source, filename=f"notebook cell {i}")
-            self.assertEqual(cell.get("outputs", []), [])
-            # Reject accidentally embedded literal HF credentials, not secret names.
-            self.assertIsNone(re.search(r"hf_[A-Za-z0-9]{25,}", source))
+        for path in sorted((ROOT / "notebooks").glob("*.ipynb")):
+            book = json.loads(path.read_text(encoding="utf-8"))
+            self.assertEqual(book["nbformat"], 4)
+            code = [c for c in book["cells"] if c["cell_type"] == "code"]
+            self.assertGreater(len(code), 0)
+            for i, cell in enumerate(code):
+                source = cell["source"]
+                if isinstance(source, list):
+                    source = "".join(source)
+                ast.parse(source, filename=f"{path.name} cell {i}")
+                self.assertEqual(cell.get("outputs", []), [])
+                # Reject accidentally embedded literal HF credentials, not secret names.
+                self.assertIsNone(re.search(r"hf_[A-Za-z0-9]{25,}", source))
 
     def test_checkpoint_and_smoke_are_consistent(self):
         train = load("results/retraining_summary.json")
