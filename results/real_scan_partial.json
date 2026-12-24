@@ -1,21 +1,25 @@
 {
   "dataset": "nrl-ai/vn-ocr-documents-eval",
   "revision": "36f3060fd7628937c77c1b1e2a95892f24f562e0",
-  "scope": "Two completed paired pages out of three preselected public real scans, third adapter inference interrupted within pilot runtime budget. These are rounded observed per-page values, not an aggregate benchmark; no external source text or images redistributed.",
+  "scope": "Initial pilot checkpoint: two completed paired pages out of three preselected public government-document pages (one native signed scan, one born-digital PDF rerendered at 200 dpi); third adapter inference interrupted within pilot runtime budget. These are rounded observed per-page values, not an aggregate benchmark; no external source text or images redistributed.",
   "paired": [
     {
       "id": "real_cv_3722_metro",
       "base_CER": 2.6525,
       "base_WER": 3.4985,
       "adapted_CER": 0.6593,
-      "adapted_WER": 0.8389
+      "adapted_WER": 0.8389,
+      "source_domain": "chinhphu.vn",
+      "source_kind": "native_signed_scan"
     },
     {
       "id": "real_hanoi_kh_173_festival",
       "base_CER": 0.6698,
       "base_WER": 0.8374,
       "adapted_CER": 0.4229,
-      "adapted_WER": 0.5869
+      "adapted_WER": 0.5869,
+      "source_domain": "hanoi.gov.vn",
+      "source_kind": "born_digital_rasterized_200dpi"
     }
   ],
   "unpaired": [
@@ -24,7 +28,10 @@
       "base_CER": 0.6718,
       "base_WER": 0.7995,
       "adapted_CER": null,
-      "adapted_WER": null
+      "adapted_WER": null,
+      "source_domain": "hanoi.gov.vn",
+      "source_kind": "born_digital_rasterized_200dpi"
     }
-  ]
+  ],
+  "provenance_reference": "https://github.com/nrl-ai/nom-vn/blob/2c99458ff55d7aa6b8c97398e2f0b1282efbcb73/benchmarks/data/vn_documents_ocr_v2/README.md#why-image-only-pdfs"
 }
