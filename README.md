@@ -72,6 +72,18 @@ The six previously unevaluated pages in the pinned **same** external corpus are 
 - [Colab evaluation notebook](https://colab.research.google.com/github/hzjanuary/vietink-ocr/blob/main/notebooks/vietink_external_holdout.ipynb): compares the pinned base and SHA-verified public retraining adapter without any further training. This recipe has not yet produced new model measurements.
 - [Evaluation CLI](research/external_eval.py): downloads only the six pinned checksummed pages to an external work directory, scores text with NFC/whitespace-normalized CER and WER, reports strata separately, and suppresses aggregate metrics for incomplete strata. Source text and predictions are never included in its report. The optional Tesseract CPU comparator is a separate engine, not a VietInk model upgrade.
 
+### Resumable GPU protocol (offline-validated; model execution pending)
+
+The notebook now caps the **actual bound receiver of `infer`**, which may differ from the outer PEFT wrapper. Each successful page requires observed generation evidence (the pinned upstream request of 8192 tokens intercepted at 2048) and a verified base or active released-adapter state. The original `generate` is restored even on failure. This is checked using forwarding stubs in offline CI; it does not establish that a real GPU run has completed or that the previous interruption was caused by the cap.
+
+Each completed page is reduced to an atomic redacted shard and offered for immediate browser download. Keep the shards locally before the runtime expires. To resume, set `RESUME_UPLOAD=True` in the notebook and select only these shard JSON files. Match the exact code revision, GPU, package versions, frozen dataset, image and reference fingerprints, model revisions and settings. Conflicting duplicates and missing cap evidence are rejected; old unverified reports are not valid shards. Use the offline aggregator on a folder containing only the exported page shards:
+
+```bash
+python research/sharded_eval.py /path/to/redacted-shards > paired_report.json
+```
+
+It computes micro CER/WER from summed edit counts and reference lengths only when **both** model stages complete the same entire stratum. No document text, output predictions or weights are included. An incomplete run must not be described as a paired benchmark. There are no new GPU accuracy or throughput measurements from this protocol change.
+
 ### Measured CPU comparator (2026-12-25)
 
 Tesseract 5.5.0 with pinned `tessdata_fast` Vietnamese and English files, OEM 1, PSM 3 and the same 1600px longest-side cap completed all six frozen holdout documents on a shared cloud CPU. No predictions were used for fitting or choosing this setting.
