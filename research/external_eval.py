@@ -20,6 +20,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def load_manifest():
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    if not re.fullmatch(r"[0-9a-f]{64}", manifest.get("metadata_sha256", "")):
+        raise ValueError("Missing or invalid frozen metadata checksum")
     ids = [row["id"] for row in manifest["holdout"]]
     if len(ids) != 6 or len(set(ids)) != 6 or set(ids) & set(manifest["excluded_prior_diagnostic"]):
         raise ValueError("Holdout must contain the frozen six documents, disjoint from the earlier diagnostic IDs")
@@ -125,6 +127,8 @@ def prepare(out, manifest):
     out.mkdir(parents=True, exist_ok=True)
     prefix = f"https://huggingface.co/datasets/{manifest['dataset']}/resolve/{manifest['revision']}/real/"
     metadata = get_bytes(prefix + "metadata.jsonl", 128 * 1024)
+    if hashlib.sha256(metadata).hexdigest() != manifest["metadata_sha256"]:
+        raise ValueError("Metadata checksum does not match frozen manifest")
     rows = [json.loads(line) for line in metadata.splitlines() if line.strip()]
     by_id = {r["doc_id"]: r for r in rows}
     if len(rows) != 9 or len(by_id) != 9:
