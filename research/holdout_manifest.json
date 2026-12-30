@@ -1,6 +1,7 @@
 {
   "dataset": "nrl-ai/vn-ocr-documents-eval",
   "revision": "36f3060fd7628937c77c1b1e2a95892f24f562e0",
+  "metadata_sha256": "7aef621342af14a1681f6ff465d257a8e829ca6c0e30da046552991aed6d9c41",
   "config": "real",
   "split": "test",
   "upstream_provenance": "https://github.com/nrl-ai/nom-vn/blob/2c99458ff55d7aa6b8c97398e2f0b1282efbcb73/benchmarks/data/vn_documents_ocr_v2/README.md#why-image-only-pdfs",

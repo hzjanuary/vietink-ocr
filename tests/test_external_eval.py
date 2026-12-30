@@ -3,6 +3,8 @@ import importlib.util
 import json
 from pathlib import Path
 import unittest
+import tempfile
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location("external_eval", ROOT / "research/external_eval.py")
@@ -32,6 +34,23 @@ class ExternalEvaluationTests(unittest.TestCase):
         self.assertEqual(original["paired"][0]["adapted_CER"], .6593)
         self.assertEqual(original["paired"][1]["base_CER"], .6698)
         self.assertEqual(original["paired"][1]["adapted_CER"], .4229)
+
+    def test_metadata_checksum_precedes_parsing_and_image_fetch(self):
+        import sys
+        import types
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d) / "holdout"
+            # Different metadata has no opportunity to parse JSON or fetch images.
+            fake_pil = types.ModuleType("PIL")
+            fake_pil.Image = None
+            with patch.dict(sys.modules, {"PIL": fake_pil}), patch.object(
+                    module, "get_bytes", return_value=b"not frozen metadata") as fetch:
+                with self.assertRaisesRegex(ValueError, "Metadata checksum"):
+                    module.prepare(out, self.manifest)
+                self.assertEqual(fetch.call_count, 1)
+                self.assertTrue(fetch.call_args.args[0].endswith("/real/metadata.jsonl"))
+                self.assertEqual(list(out.iterdir()), [])
+        self.assertRegex(self.manifest["metadata_sha256"], r"^[0-9a-f]{64}$")
 
     def test_nfc_whitespace_and_diacritics(self):
         self.assertEqual(module.score_page("Tie\u0302\u0301ng  Việt", "Tiếng\nViệt")["CER"], 0)
